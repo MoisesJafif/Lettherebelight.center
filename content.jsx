@@ -99,7 +99,7 @@ const TEACHINGS = {
   closer:  { id: 'IcVb-1SiS4U', sec: 127, date: '2024-03-07', title: 'Help us build something CLOSER' },
 };
 
-// The one verified music release.
+// The first verified music release (Shomer Yisrael, the featured one, lives in pages2.jsx).
 const ADAM_KADMON = {
   title: 'Adam Kadmon', he: 'אדם קדמון',
   artists: 'Avshi Weingot & Shlepping Nachas',
