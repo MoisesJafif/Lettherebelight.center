@@ -123,7 +123,7 @@ function Header({ route }) {
       <header className={`site-header ${isHome && !scrolled && !open ? 'over-hero' : ''}`}>
         <div className="wrap header-row">
           <a href="#home" className="brand" aria-label="Yehi Ohr — home">
-            <span className="brand-flame" aria-hidden="true" />
+            <img className="brand-logo" src="assets/yehi-ohr-logo.png" alt="" width="36" height="36" />
             <span className="brand-name">Yehi Ohr</span>
             <span className="brand-he" lang="he" dir="rtl" aria-hidden="true">יהי אור</span>
           </a>
@@ -184,7 +184,7 @@ function Footer() {
         <div className="foot-top">
           <div>
             <div className="brand" style={{ margin: 0 }}>
-              <span className="brand-flame" aria-hidden="true" />
+              <img className="brand-logo" src="assets/yehi-ohr-logo.png" alt="" width="36" height="36" />
               <span className="brand-name">Yehi Ohr</span>
               <span className="brand-he" lang="he" dir="rtl">יהי אור</span>
             </div>

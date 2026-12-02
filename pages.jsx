@@ -42,10 +42,14 @@ function HomePage() {
           <img src={PHOTOS.menorah.src} alt={PHOTOS.menorah.alt} className={reduced ? '' : 'settle'} fetchpriority="high" />
         </div>
         <div className="hero-copy">
-          <h1 className="hero-name" tabIndex="-1" data-page-title>
-            Yehi Ohr
-            <span className="he" lang="he" dir="rtl">יהי אור</span>
-          </h1>
+          <div className="hero-top">
+            <img className="hero-logo" src="assets/yehi-ohr-logo.png" width="148" height="150"
+              alt="Yehi Ohr logo: rays of light around יהי אור, ringed by the words Let There Be Light" />
+            <h1 className="hero-name" tabIndex="-1" data-page-title>
+              Yehi Ohr
+              <span className="he" lang="he" dir="rtl">יהי אור</span>
+            </h1>
+          </div>
           <div className="hero-bottom">
             <p className="hero-intro">Torah, music and Shabbat in Tzfat with Rav Avshi.</p>
             <button className="btn btn-candle" onClick={toPaths}>Find your way in <Icon.down /></button>
