@@ -57,7 +57,7 @@ const NAV = [
     { href: '#teaching', label: 'Teaching & path', note: 'Mind, heart and experience' },
   ]},
   { id: 'listen', label: 'Listen', href: '#music', items: [
-    { href: '#music', label: 'Music', note: 'Adam Kadmon and live niggunim' },
+    { href: '#music', label: 'Music', note: 'Adam Kadmon, Shomer Yisrael and niggunim' },
     { href: LINKS.spotifyShow, label: 'Podcast on Spotify', note: 'Every class as audio', external: true },
   ]},
   { id: 'visit', label: 'Visit', href: '#yehi-ohr', items: [

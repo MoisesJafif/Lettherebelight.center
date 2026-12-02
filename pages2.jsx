@@ -3,6 +3,8 @@
 // ============== MUSIC ==============
 const SHELF = [
   { key: 'ak', kind: 'yt', id: ADAM_KADMON.youtube, title: 'Adam Kadmon', sub: 'Avshi Weingot & Shlepping Nachas · 2023', cover: PHOTOS.cover.src },
+  // Released 24 Jan 2026 on the Thank You Hashem / Music channel (checked 1 Dec 2026).
+  { key: 'sy', kind: 'yt', id: 'G0khu8Sk2fo', title: 'Shomer Yisrael', sub: 'Avshi Weingot & Chaim Ghoori · 2026', cover: ytThumb('G0khu8Sk2fo') },
   { key: 'kz', kind: 'yt', id: 'fdRGgNKs1m8', title: 'Kumzitz and songs', sub: 'Rav Avshi in Mexico · 2023', cover: ytThumb('fdRGgNKs1m8') },
   { key: 'sc', kind: 'yt', id: 'Ym4O7uRk8H8', title: 'Hillula of Reb Shlomo Carlebach', sub: 'Farbrengen · Nov 2025', cover: ytThumb('Ym4O7uRk8H8') },
 ];
