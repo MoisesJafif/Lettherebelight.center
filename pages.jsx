@@ -5,7 +5,7 @@ const HOME_PATHS = [
   { n: '01', title: 'Learn', href: '#classes', photo: 'learning', pos: '50% 40%',
     line: 'Recent shiurim on Chassidut, Kabbalah and the parasha — ready to play.', go: 'Start a class' },
   { n: '02', title: 'Listen', href: '#music', photo: 'fireMusic', pos: '40% 70%',
-    line: 'Adam Kadmon, Shomer Yisrael, and every class as a podcast.', go: 'Open the music' },
+    line: 'Shomer Yisrael, Adam Kadmon, and every class as a podcast.', go: 'Open the music' },
   { n: '03', title: 'Visit', href: '#yehi-ohr', photo: 'alley', pos: '50% 60%',
     line: 'Shabbat, tours and the center in the Old City of Tzfat.', go: 'Plan a visit' },
   { n: '04', title: 'Meet Rav Avshi', href: '#rav-avshi', photo: 'portrait', pos: '50% 22%',

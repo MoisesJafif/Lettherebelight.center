@@ -1,10 +1,30 @@
 // Music · Tours · Community · Teaching · Support · Vision · Contact · FAQ · Merch
 
 // ============== MUSIC ==============
+// Featured release. Kept in this file (not content.jsx) so a browser holding an
+// older cached content.jsx can't break the Music page.
+// Every field below is from the video page
+// (youtube.com/watch?v=G0khu8Sk2fo, Thank You Hashem / Music), checked 1 Dec 2026.
+const SHOMER_YISRAEL = {
+  title: 'Shomer Yisrael', he: 'שומר ישראל',
+  artists: 'Avshi Weingot & Chaim Ghoori',
+  released: '24 Jan 2026', length: '4:20',
+  youtube: 'G0khu8Sk2fo',
+  cover: 'assets/shomer-yisrael-cover.jpg',
+  coverAlt: 'Shomer Yisrael cover art: Avshi Weingot with a guitar and Chaim Ghoori, dancers silhouetted on golden hills',
+  credits: [
+    ['Written by', 'R’ Avshi Weingot'],
+    ['Produced by', 'Izzy Drihem'],
+    ['Video by', 'Matti Shriki'],
+    ['Released on', 'Thank You Hashem / Music'],
+  ],
+  story: 'The song came to Rav Avshi when his daughter almost fell from a swing and he caught her in midair:',
+  quote: 'Just like I was watching her, catching her, Hashem is watching us all the time.',
+};
+
 const SHELF = [
+  { key: 'sy', kind: 'yt', id: SHOMER_YISRAEL.youtube, title: 'Shomer Yisrael', sub: 'Avshi Weingot & Chaim Ghoori · 2026', cover: SHOMER_YISRAEL.cover },
   { key: 'ak', kind: 'yt', id: ADAM_KADMON.youtube, title: 'Adam Kadmon', sub: 'Avshi Weingot & Shlepping Nachas · 2023', cover: PHOTOS.cover.src },
-  // Released 24 Jan 2026 on the Thank You Hashem / Music channel (checked 1 Dec 2026).
-  { key: 'sy', kind: 'yt', id: 'G0khu8Sk2fo', title: 'Shomer Yisrael', sub: 'Avshi Weingot & Chaim Ghoori · 2026', cover: ytThumb('G0khu8Sk2fo') },
   { key: 'kz', kind: 'yt', id: 'fdRGgNKs1m8', title: 'Kumzitz and songs', sub: 'Rav Avshi in Mexico · 2023', cover: ytThumb('fdRGgNKs1m8') },
   { key: 'sc', kind: 'yt', id: 'Ym4O7uRk8H8', title: 'Hillula of Reb Shlomo Carlebach', sub: 'Farbrengen · Nov 2025', cover: ytThumb('Ym4O7uRk8H8') },
 ];
@@ -18,20 +38,20 @@ function MusicPage() {
       <section className="section ink" style={{ paddingTop: 32 }}>
         <div className="wrap split">
           <Rv>
-            <img src={PHOTOS.cover.src} alt={PHOTOS.cover.alt} style={{ width: '100%', borderRadius: 6, aspectRatio: '1/1', objectFit: 'cover', boxShadow: '0 40px 80px -30px rgba(0,0,0,.8)' }} />
+            <img src={SHOMER_YISRAEL.cover} alt={SHOMER_YISRAEL.coverAlt} style={{ width: '100%', borderRadius: 6, aspectRatio: '16/9', objectFit: 'cover', boxShadow: '0 40px 80px -30px rgba(0,0,0,.8)' }} />
           </Rv>
           <div className="stack">
             <div className="eyebrow">Music · featured release</div>
-            <h1 className="display" tabIndex="-1" data-page-title>Adam Kadmon <span className="he candle" lang="he" dir="rtl" style={{ display: 'block', fontSize: '.5em', whiteSpace: 'nowrap', marginTop: 6 }}>אדם קדמון</span></h1>
-            <p className="lede">{ADAM_KADMON.artists}. Released {ADAM_KADMON.released} · {ADAM_KADMON.length}.</p>
+            <h1 className="display" tabIndex="-1" data-page-title>{SHOMER_YISRAEL.title} <span className="he candle" lang="he" dir="rtl" style={{ display: 'block', fontSize: '.5em', whiteSpace: 'nowrap', marginTop: 6 }}>{SHOMER_YISRAEL.he}</span></h1>
+            <p className="lede">{SHOMER_YISRAEL.artists}. Released {SHOMER_YISRAEL.released} · {SHOMER_YISRAEL.length}.</p>
+            <p>{SHOMER_YISRAEL.story} <span className="candle">“{SHOMER_YISRAEL.quote}”</span></p>
             <div className="btn-row">
               <a className="btn btn-candle" href="#music/listen" onClick={(e) => { e.preventDefault(); setSel(0); setPlay(true); document.getElementById('listen')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); }}><Icon.play style={{ width: 14, height: 14 }} />Watch &amp; listen</a>
-              <a className="btn btn-line" href={'https://open.spotify.com/track/' + ADAM_KADMON.spotifyTrack} target="_blank" rel="noopener noreferrer"><Icon.sp />Spotify ↗</a>
+              <a className="btn btn-line" href={ytWatch(SHOMER_YISRAEL.youtube)} target="_blank" rel="noopener noreferrer"><Icon.yt />YouTube ↗</a>
             </div>
             <dl className="facts" style={{ paddingTop: 8 }}>
-              {ADAM_KADMON.credits.map(([k, v]) => <div className="fact" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              {SHOMER_YISRAEL.credits.map(([k, v]) => <div className="fact" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
-            <p className="small">{ADAM_KADMON.locations}</p>
           </div>
         </div>
       </section>
@@ -218,7 +238,7 @@ const PATH_STEPS = [
   { n: 'I', title: 'Mind', text: 'Rigour in text — the Zohar, the Ramak, the Ari and the Chassidic masters. Sources held with both hands.',
     link: { label: 'Deeper explanation of the Amida', href: ytWatch(TEACHINGS.amida.id), ext: true }, more: { label: 'Parasha classes', href: ytPlaylist('PLgSQJNMuDV7B4jv44xSOtX-G6Z9v4_UYf') } },
   { n: 'II', title: 'Heart', text: 'Niggun, prayer, story and breath — letting what the mind grasps reach the place that already knew.',
-    link: { label: 'Adam Kadmon', href: '#music' }, more: { label: 'Meditation class', href: ytWatch(TEACHINGS.meditation.id) } },
+    link: { label: 'Shomer Yisrael', href: '#music' }, more: { label: 'Meditation class', href: ytWatch(TEACHINGS.meditation.id) } },
   { n: 'III', title: 'Experience', text: 'Shabbat, journeys, community and silence. Torah as something walked, sung and lived.',
     link: { label: 'Joy, from Uman', href: ytWatch(TEACHINGS.uman.id), ext: true }, more: { label: 'Shabbat in Tzfat', href: '#community' } },
 ];
