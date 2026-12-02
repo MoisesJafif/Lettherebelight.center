@@ -5,7 +5,7 @@ const HOME_PATHS = [
   { n: '01', title: 'Learn', href: '#classes', photo: 'learning', pos: '50% 40%',
     line: 'Recent shiurim on Chassidut, Kabbalah and the parasha — ready to play.', go: 'Start a class' },
   { n: '02', title: 'Listen', href: '#music', photo: 'fireMusic', pos: '40% 70%',
-    line: 'Adam Kadmon, and every class as a podcast.', go: 'Open the music' },
+    line: 'Adam Kadmon, Shomer Yisrael, and every class as a podcast.', go: 'Open the music' },
   { n: '03', title: 'Visit', href: '#yehi-ohr', photo: 'alley', pos: '50% 60%',
     line: 'Shabbat, tours and the center in the Old City of Tzfat.', go: 'Plan a visit' },
   { n: '04', title: 'Meet Rav Avshi', href: '#rav-avshi', photo: 'portrait', pos: '50% 22%',
@@ -16,6 +16,8 @@ function HomePage() {
   const reduced = useReducedMotion();
   const pathsRef = useRef(null);
   const [live, setLive] = useState(-1);
+  const { list: classes } = useClasses();
+  const newest = classes[0];
 
   // On phones, the panel nearest the middle of the screen gets a slow, subtle push-in.
   useEffect(() => {
@@ -42,10 +44,14 @@ function HomePage() {
           <img src={PHOTOS.menorah.src} alt={PHOTOS.menorah.alt} className={reduced ? '' : 'settle'} fetchpriority="high" />
         </div>
         <div className="hero-copy">
-          <h1 className="hero-name" tabIndex="-1" data-page-title>
-            Yehi Ohr
-            <span className="he" lang="he" dir="rtl">יהי אור</span>
-          </h1>
+          <div className="hero-top">
+            <img className="hero-logo" src="assets/yehi-ohr-logo.png" width="148" height="150"
+              alt="Yehi Ohr logo: rays of light around יהי אור, ringed by the words Let There Be Light" />
+            <h1 className="hero-name" tabIndex="-1" data-page-title>
+              Yehi Ohr
+              <span className="he" lang="he" dir="rtl">יהי אור</span>
+            </h1>
+          </div>
           <div className="hero-bottom">
             <p className="hero-intro">Torah, music and Shabbat in Tzfat with Rav Avshi.</p>
             <button className="btn btn-candle" onClick={toPaths}>Find your way in <Icon.down /></button>
@@ -65,48 +71,18 @@ function HomePage() {
               <span className="path-body">
                 <span className="path-num">{p.n}</span>
                 <span className="path-title">{p.title}</span>
-                <span className="path-line">{p.line}</span>
+                <span className="path-line">{p.href === '#classes' && newest ? <>Newest class: {newest.title}</> : p.line}</span>
                 <span className="path-go">{p.go} <Icon.arrow /></span>
               </span>
             </a>
           ))}
         </div>
       </section>
-
-      <LatestClass />
     </div>
   );
 }
 
 // The one timely item on Home: the newest class on the Rabbi's channel.
-function LatestClass() {
-  const { list } = useClasses();
-  const c = list[0];
-  if (!c) return null;
-  const ageDays = (Date.now() - new Date(c.date + 'T12:00:00Z').getTime()) / 864e5;
-  const label = ageDays <= 10 ? 'New this week' : 'Latest class';
-  return (
-    <section className="section" aria-labelledby="latest-title">
-      <div className="wrap">
-        <div className="split wide-left">
-          <Rv><YouTubePlayer id={c.id} title={c.title} sec={c.sec} date={c.date} /></Rv>
-          <Rv className="stack" style={{ '--stack': '14px' }}>
-            <div className="eyebrow">{label}</div>
-            <h2 id="latest-title" className="h2">{c.title}</h2>
-            {c.summary && <p className="lede" style={{ fontSize: 18 }}>{c.summary}</p>}
-            <div className="btn-row" style={{ paddingTop: 6 }}>
-              <a href="#classes" className="btn btn-ink">More classes <Icon.arrow /></a>
-              {c.spotifyEpisode
-                ? <a className="text-link" href={'https://open.spotify.com/episode/' + c.spotifyEpisode} target="_blank" rel="noopener noreferrer">Listen on Spotify ↗</a>
-                : <a className="text-link" href={LINKS.spotifyShow} target="_blank" rel="noopener noreferrer">Podcast on Spotify ↗</a>}
-            </div>
-          </Rv>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ============== RAV AVSHI ==============
 const RAV_STACK = [
   { p: 'father', pos: '50% 30%', fit: 'contain', cap: 'With his father, Rav Rafael Weingot, founder of Yeshiva Shalom Rav.' },

@@ -188,10 +188,7 @@ main:focus { outline: none; }
 .site-header.over-hero { background: linear-gradient(180deg, rgba(23, 17, 11, .7), rgba(23, 17, 11, 0)); border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .header-row { height: 100%; display: flex; align-items: center; gap: 8px; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; margin-inline-end: auto; min-height: 44px; }
-.brand-flame {
-  width: 26px; height: 26px; flex: none; border-radius: 50%;
-  background: radial-gradient(circle at 50% 58%, #ffe0a6 0%, rgba(234, 168, 80, .85) 32%, rgba(184, 98, 30, .35) 58%, transparent 74%);
-}
+.brand-logo { width: 36px; height: 36px; flex: none; object-fit: contain; }
 .brand-name { font-family: var(--serif); font-size: 22px; line-height: 1; color: var(--on-ink); white-space: nowrap; }
 .brand-he { font-family: var(--hebrew); font-size: 15px; color: var(--candle); white-space: nowrap; }
 @media (max-width: 359px) { .brand-he { display: none; } }
@@ -288,6 +285,7 @@ figure figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color:
   display: flex; flex-direction: column; justify-content: space-between;
   padding: calc(var(--header-h) + 14px) var(--gutter) calc(28px + env(safe-area-inset-bottom));
 }
+.hero-logo { display: block; width: clamp(84px, 22vw, 120px); height: auto; margin-bottom: 18px; filter: drop-shadow(0 2px 14px rgba(0, 0, 0, .45)); }
 .hero-name { font-family: var(--serif); font-weight: 400; font-size: clamp(54px, 16vw, 112px); line-height: .92; letter-spacing: -0.02em; color: var(--on-ink); }
 .hero-name .he { display: block; font-size: .42em; color: var(--candle); margin-top: 10px; letter-spacing: 0; }
 .hero-intro { font-family: var(--serif); font-size: 24px; line-height: 1.25; color: var(--on-ink); max-width: 15em; }
